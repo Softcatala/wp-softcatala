@@ -112,7 +112,7 @@ abstract class DictionarySitemap {
             return;
         }
 
-        $result = $this->rest_client->get( $this->api_url( $key ), $this->use_api_key() );
+        $result = $this->rest_client->get( $this->api_url( $key ), $this->use_api_key(), 5 );
 
         if ( $result['error'] ) {
             $this->return500();

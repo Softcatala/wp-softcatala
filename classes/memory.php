@@ -20,7 +20,7 @@ class SC_Memory {
         if ( false === $result ) {
 
             $base_url    = get_option( 'api_memory_base' );
-            $r           = $this->rest_client->get( $base_url . '/projects' );
+            $r           = $this->rest_client->get( $base_url . '/projects', false, 5 );
 
             if ( $r['error'] ) {
                 throw_error( '500', 'Error connecting to API server' );
@@ -42,7 +42,7 @@ class SC_Memory {
         if ( false === $result ) {
 
             $base_url    = get_option( 'api_memory_base' );
-            $r           = $this->rest_client->get( $base_url . '/index' );
+            $r           = $this->rest_client->get( $base_url . '/index', false, 5 );
 
             if ( $r['error'] ) {
                 throw_error( '500', 'Error connecting to API server' );
