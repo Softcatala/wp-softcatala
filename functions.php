@@ -1049,6 +1049,7 @@ function add_query_vars_filter( $vars ) {
 	$vars[] = "lletra";
 	$vars[] = "llengua";
 	$vars[] = "verb";
+	$vars[] = "sc_og_image";
 
 	return $vars;
 }

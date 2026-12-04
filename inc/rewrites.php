@@ -96,6 +96,7 @@ function sc_custom__rewrite_rules($aRules) {
 
     // Conjugador i diccionari eng-cat
     $aNewRules = array(
+        '^diccionari-angles-catala/(eng|cat)/paraula/([^/]+)/opengraph-image\.png$' => 'index.php?post_type=page&pagename=diccionari-angles-catala&llengua=$matches[1]&paraula=$matches[2]&sc_og_image=1',
         '^conjugador-de-verbs/verb/([^/]+)/?$' => 'index.php?post_type=page&pagename=conjugador-de-verbs&verb=$matches[1]',
         '^conjugador-de-verbs/lletra/([a-zA-Z]+)/?$' => 'index.php?post_type=page&pagename=conjugador-de-verbs&lletra=$matches[1]',
         '^diccionari-angles-catala/paraula/([^/]+)/?$' => 'index.php?post_type=page&pagename=diccionari-angles-catala&paraula=$matches[1]',
