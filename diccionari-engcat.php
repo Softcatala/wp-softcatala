@@ -26,8 +26,23 @@ $llengua = sanitize_text_field( urldecode( get_query_var('llengua') ) );
 
 $canonical = '';
 $prefix_description = '';
+$description = '';
+$title = '';
 
 $diccionari = new SC_Diccionari_engcat();
+
+// Open Graph image, generated on demand and cached. See Softcatala\Seo\OgImage.
+if ( get_query_var( 'sc_og_image' ) && ! empty( $llengua ) && ! empty( $paraula ) ) {
+    $translations = array();
+    try {
+        $translations = $diccionari->get_translations( $paraula, $llengua );
+    } catch ( Throwable $e ) {
+        // Fall back to a word-only image.
+    }
+
+    \Softcatala\Seo\OgImage::serve( $llengua, $paraula, implode( ', ', array_slice( $translations, 0, 3 ) ) );
+    exit;
+}
 
 if( ! empty ( $paraula ) && empty( $llengua ) ) {
     try {
@@ -48,8 +63,18 @@ if( ! empty ( $paraula ) && empty( $llengua ) ) {
         $canonical = $r->canonical;
 	    $title = $r->title;
 	    $content_title = $r->content_title;
-	    $prefix_description = ' «' . $paraula . '»';
+	    $description = $r->description;
         $context_holder['engcat_resultat'] = $r->html;
+
+        if ( \Softcatala\Seo\OgImage::is_available() ) {
+            $og_image = \Softcatala\Seo\OgImage::url( $llengua, $paraula );
+            add_filter( 'wpseo_opengraph_image', function () use ( $og_image ) {
+                return $og_image;
+            } );
+            add_filter( 'wpseo_twitter_image', function () use ( $og_image ) {
+                return $og_image;
+            } );
+        }
 
         if ( SC_Diccionari_engcat::is_noindex( $paraula, $llengua ) ) {
             add_filter( 'wpseo_robots', function () {
@@ -89,7 +114,13 @@ try {
     // Fail silently for stats
 }
 
-$context_overrides = array( 'title' => $title, 'prefix_description' => $prefix_description, 'canonical' => $canonical );
+$context_overrides = array( 'title' => $title, 'canonical' => $canonical );
+
+if ( ! empty( $description ) ) {
+    $context_overrides['description'] = $description;
+} elseif ( ! empty( $prefix_description ) ) {
+    $context_overrides['prefix_description'] = $prefix_description;
+}
 
 $context_filterer = new SC_ContextFilterer( $context_holder );
 

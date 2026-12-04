@@ -37,4 +37,10 @@ class SC_Diccionari_EngCatResult {
 	public $content_title;
 	public $result;
 	public $detected_language;
+
+	/** @var string Full meta description for the entry. */
+	public $description = '';
+
+	/** @var array Translations of the searched word, most relevant first. */
+	public $translations = array();
 }
