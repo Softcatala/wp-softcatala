@@ -46,6 +46,7 @@ function onSuccess(result: SearchResult): void {
   if (loading) loading.style.display = 'none'
   showResults(result.html)
   sendTracking(true)
+  focusSearchInput('#sinonims')
 }
 
 function onError(response: ErrorResult): void {
@@ -54,6 +55,7 @@ function onError(response: ErrorResult): void {
   showResults(response.responseJSON.html)
   const loading = document.getElementById('loading')
   if (loading) loading.style.display = 'none'
+  focusSearchInput('#sinonims')
 }
 
 // ---------------------------------------------------------------------------
